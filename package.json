@@ -1,0 +1,14 @@
+{
+  "name": "vinil-ar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Toca-discos interativo em WebAR (Three.js + WebXR)",
+  "scripts": {
+    "build:models": "node tools/build-models.mjs",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "devDependencies": {
+    "three": "0.170.0"
+  }
+}

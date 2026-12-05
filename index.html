@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Vinil AR — Toca-discos em Realidade Aumentada</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./lib/three/build/three.module.min.js",
+      "three/addons/": "./lib/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <video id="camera" playsinline muted autoplay></video>
+  <canvas id="scene"></canvas>
+
+  <!-- Tudo dentro de #overlay continua visível durante a sessão de RA (DOM Overlay) -->
+  <div id="overlay">
+
+    <!-- Tela inicial -->
+    <section id="landing" class="ui">
+      <div class="landing-card">
+        <div class="disc-logo" aria-hidden="true"></div>
+        <h1>VINIL <span>AR</span></h1>
+        <p class="lead">Um toca-discos em tamanho real na sua sala. Escolha um disco do
+          <b>The Weeknd</b> ou do <b>ZAYN</b>, coloque no prato e dê o play — tudo em Realidade Aumentada, direto no navegador.</p>
+        <div class="landing-actions">
+          <button id="btn-ar" class="btn primary" disabled>Iniciar RA</button>
+          <button id="btn-cam" class="btn">Modo câmera</button>
+          <button id="btn-3d" class="btn ghost">Visualizar em 3D</button>
+        </div>
+        <p id="support" class="support">Carregando modelos…</p>
+      </div>
+    </section>
+
+    <!-- Interface durante a experiência -->
+    <section id="hud" hidden>
+      <div id="hint" class="ui pill"></div>
+
+      <nav id="tools" class="ui">
+        <button id="t-asm" title="Animação de montagem">Montagem</button>
+        <button id="t-table" title="Mostrar/ocultar a mesa virtual" class="on">Mesa</button>
+        <button id="t-posters" title="Mostrar/ocultar o painel de pôsteres" class="on">Pôsteres</button>
+        <button id="t-place" title="Reposicionar a cena" hidden>Reposicionar</button>
+        <div class="row">
+          <button id="t-rotl" title="Girar">⟲</button>
+          <button id="t-rotr" title="Girar">⟳</button>
+        </div>
+        <div class="row">
+          <button id="t-minus" title="Diminuir">−</button>
+          <button id="t-plus" title="Aumentar">+</button>
+        </div>
+        <button id="t-exit" title="Sair">Sair</button>
+      </nav>
+
+      <div id="toast" class="ui" role="alert" hidden>
+        <span class="toast-icon">!</span><span id="toast-text"></span>
+      </div>
+
+      <div id="asm" class="ui panel" hidden>
+        <div class="asm-step" id="asm-step"></div>
+        <div class="asm-title" id="asm-title"></div>
+        <div class="asm-desc" id="asm-desc"></div>
+        <div class="asm-bar"><i id="asm-progress"></i></div>
+        <button id="asm-next" class="btn primary">Próximo passo</button>
+      </div>
+
+      <div id="card" class="ui panel" hidden>
+        <img id="card-cover" alt="">
+        <div class="card-info">
+          <div id="card-title"></div>
+          <div id="card-artist"></div>
+          <div id="card-tracks"></div>
+        </div>
+        <button id="card-play" class="btn primary round" aria-label="Tocar ou parar">▶</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
